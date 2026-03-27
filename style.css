@@ -1,0 +1,176 @@
+:root {
+    --primary-color: #e74c3c;
+    --dark-bg: #2c3e50;
+    --text-light: #ecf0f1;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+body {
+    background: #9b59b6;
+    padding: 40px 20px;
+}
+
+.resume {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* 左側欄位 */
+.left {
+    flex: 1.5;
+    background: var(--dark-bg);
+    color: white;
+    padding: 40px;
+}
+
+.left h1 { font-size: 3rem; letter-spacing: 5px; }
+.left h4 { color: #bdc3c7; font-weight: 300; }
+.left p { font-size: 0.9rem; margin: 20px 0; line-height: 1.8; color: #ecf0f1; }
+
+.actions { margin-bottom: 40px; }
+.btn1, .btn2 {
+    display: inline-block;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+.btn1 { background: var(--primary-color); color: white; }
+.btn2 { border: 1px solid white; color: white; }
+
+/* 專業技能圓弧 - 四個一排 */
+.list-skill {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    list-style: none;
+    margin-top: 20px;
+}
+
+.list-skill li {
+    text-align: center;
+    font-size: 12px;
+}
+
+.circle-svg {
+    width: 60px; height: 60px;
+    transform: rotate(-90deg);
+}
+
+.circle-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 5; }
+.circle-progress {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease-out;
+}
+
+/* 程式技能長條圖 */
+.listProgram { list-style: none; margin-top: 20px; }
+.listProgram li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.listProgram li::before {
+    content: attr(data-label);
+    width: 100px; font-size: 14px;
+}
+
+.bar-container {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin-left: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0;
+    transition: width 1s ease-in-out;
+}
+
+/* 右側欄位 */
+.right {
+    flex: 2;
+    padding: 40px;
+}
+
+.block { margin-bottom: 40px; }
+h2 { margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+
+.listExperience { list-style: none; }
+.year {
+    font-weight: bold; color: var(--primary-color);
+    margin-top: 15px; font-size: 1.2rem;
+}
+
+.listExperience ul { margin-left: 20px; list-style: disc; color: #555; }
+.contest-list li { margin-bottom: 8px; font-size: 0.95rem; }
+
+@media (max-width: 850px) {
+    .resume { flex-direction: column; }
+    .list-skill { grid-template-columns: repeat(3, 1fr); }
+}
+/* 專業技能外框 */
+.list-skill {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 四個一排 */
+    gap: 20px 10px;
+    list-style: none;
+    margin-top: 25px;
+}
+
+.list-skill li {
+    position: relative;
+    text-align: center;
+    font-size: 12px;
+    color: #ecf0f1;
+}
+
+/* 圓弧容器 */
+.circle-container {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 8px;
+}
+
+.circle-svg {
+    width: 70px;
+    height: 70px;
+    transform: rotate(-90deg); /* 讓進度從上方開始 */
+}
+
+/* 中間的百分比數字 */
+.skill-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+    color: #e74c3c; /* 使用主題紅色 */
+}
+
+.circle-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 4; }
+.circle-progress {
+    fill: none;
+    stroke: #e74c3c;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s ease-in-out;
+}
